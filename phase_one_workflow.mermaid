@@ -1,0 +1,36 @@
+graph TD
+    subgraph "Data Sources"
+        A[Official Statements Library]
+        B[CUSIP API]
+        C[Moody's API]
+        D[S&P Bond Ratings API]
+    end
+
+    subgraph "Stage 1"
+        E[WarmFuzzyIngestor]
+    end
+
+    subgraph "Stage 2"
+        F[WarmFuzzyDailyUpdater]
+    end
+
+    subgraph "Final Stage"
+        G[Ficc Price Prediction Model]
+    end
+
+    A --> E
+    E --> H[EvergreenBondInfo]
+    H --> F
+    C --> F
+    D --> F
+    F --> I[DailyBondInfo]
+    I --> G
+    J[Daily Trading Information] --> G
+
+    classDef dataSource fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef process fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef output fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+
+    class A,B,C,D dataSource;
+    class E,F,G process;
+    class H,I output;

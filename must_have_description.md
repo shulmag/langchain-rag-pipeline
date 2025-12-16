@@ -1,0 +1,689 @@
+# Data Structure Overview
+
+This document describes the structure of an MunicipalBondOfficialStatementInformation data structure. This is information about a municipal bond that can
+be extracted from the official statements of the municipal bond.  
+
+Structurally, the municipal bond information (and the data type) can be broken down into the following levels
+
+* Overall bond information: This top level information applies to everything in the official statement. It includes such things as information about the municipality as well as common financial fetures of all bonds mentioned in the official statement.
+
+* Series Information: Bond Series are the next level down inside all of the bonds references in an official statement and include information that is common across an entire bond series, such as the series name and various financial details about the bond.
+
+* Issue Information: Bond Issues are issues of bonds within a bond series (which are in turn part of the overall top level municipal bond information). A bond issue contains all information related to the issue of a bond, such as individual release dates, maturity dates, prices (or yields), and so forth that apply across the issue but not more broadly.
+
+# Fields that can be extracted from the Offical Statements (OSs)
+
+
+## Top-level fields 
+
+incorporated_state_code: The two character abbreviation for the state from which this bond was incorporated. 
+
+## Fields that do not apply to each issue in an official statement, but do apply to all issues in a series.
+
+series_name: A Municipal bond offering described in an official statement will often have a number of different sub-offerings called a "series".  Each series will have its own associated maturity, amount, interest rate, price or yield, and CUSIP. The series_name parameter represents the name of a particular series.
+
+delivery_date: Bond Delivery Date means the date of initial delivery of the Bonds by the Issuer to the Bond Registrar. Bond Delivery Date means the date on which a Series of Bonds is originally issued and delivered to the original purchasers thereof.
+
+## Fields that are unique to an Individual Bond Issue
+
+cusip: A CUSIP number is a unique nine-digit identification number assigned to financial securities in the United States and Canada. It covers equity, debt, derivatives, and other securities. CUSIP numbers are used to create a concrete distinction between securities that are traded on public markets. In an official statement, the CUSIP for any particular issue will often be referred to only by its suffix to avoid repetition. So, for example, if you had an official statement, it may say (or imply) that the overall CUSIP prefix is 112898, and that a particular issue as a suffix of BA8. That makes the complete CUSIP for that issue 112898BA8.
+
+issue_amount: The value of the debt raised through this offering, in dollars.
+
+is_callable: Callable or redeemable bonds are bonds that can be redeemed or paid off by the issuer prior to the bonds' maturity date. When an issuer calls its bonds, it pays investors the call price (usually the face value of the bonds) together with accrued interest to date and, at that point, stops making interest payments.
+
+make_whole_call: A make-whole call provision is a type of call provision on a bond allowing the issuer to pay off the remaining debt early. The issuer typically has to make a lump-sum payment to the investor. The payment is derived from a formula based on the net present value (NPV) of the scheduled coupon payments and the principal the investor would have received. Can be True, False, or Null (if unknown)
+
+extraordinary_make_whole_call: This is a make-whole call provision that only triggers under specific, predefined (and presumably extraordinary) circumstances. Can be True, False, or Null (if unknown)
+
+accrual_date: The date at which the bond begins to accrue an interest repayment responsibility. Generally the same as the dated_date. (TODO: Verify definition)
+
+use_of_proceeds: Describes how the proceeds from the bond will be used. Acceptable values are: 
+  * Unknown
+  * Single-family housing
+  * Multi-family housing
+  * Single/multi-family housing
+  * New public housing
+  * CMO-backed housing
+  * Senior housing independent living
+  * Student housing
+  * Other housing
+  * Primary/secondary education
+  * Higher education
+  * Student loans
+  * Libraries or museums
+  * Private higher education
+  * Public higher education
+  * Charter school
+  * Other education
+  * Government/public buildings
+  * Fire station/equipment
+  * Correction facilities/courts
+  * General purpose/public impt
+  * Police station/equipment
+  * Redevelopment/land clearance
+  * Land preservation
+  * Other public service
+  * Military housing
+  * Public human service provider
+  * Mobile Home
+  * Hospitals
+  * Hospital equipment loans
+  * Lifecare/retirement centers
+  * Nursing homes
+  * Other health care
+  * Industrial development
+  * Pollution control
+  * Solid waste/res recovery
+  * Economic development
+  * Office building/limited partnerships
+  * Malls/shopping centers
+  * Secured airlines
+  * Unsecured airlines
+  * Other industrial development
+  * Private human service provider
+  * Hotel
+  * Civic/convention centers
+  * Stadiums/sports complex
+  * Theaters
+  * Parks/zoos/beaches
+  * Other recreation
+  * Airports
+  * Seaports/marine terminals
+  * Streets/highways
+  * Bridges
+  * Tunnels
+  * Parking facilities
+  * Mass/rapid transit
+  * Toll road
+  * Other transportation
+  * Electric & public power
+  * Water & sewer
+  * Gas
+  * Telephone
+  * Sanitation
+  * Flood control/storm drain
+  * Combined utilities
+  * Water
+  * Other utilities
+  * Sewer
+  * Cogeneration
+  * Veterans
+  * Agriculture
+  * Irrigation
+  * Other Post Employee Benefits
+  * Pension Obligation
+
+capital_type: This field clarifies whether this is a bond for new financing of a project or whether its purpose is one of several different types of capital/financial re-engineering.  Possible values are: 
+  * Unknown
+  * Refunding
+  * Advanced refunding
+  * Advanced refunding/New financing
+  * Current refunding
+  * Current refunding/New financing
+  * New financing
+  * Cross-over refinancing
+  * Remarketing/Conversion
+  * Remarketed/Converted
+  * Restructured debt
+  * Muni forward
+  * Sale canceled
+  * Escrow receipt-Pur Muni forward
+  * Sale postponed
+  * Null value
+
+coupon_type: Coupon_type is the category of bond repayment. The most typical kind of coupon payment is a fixed-rate coupon where a fixed interest rate is chosen at bond issuance and stays the same for the bond's duration. Possible values for this field are: 
+  * Unknown
+  * Short term discount
+  * Fixed rate - unconfirmed
+  * Adjustable rate
+  * Zero coupon
+  * Floating rate
+  * Index Linked
+  * Stepped coupon
+  * Fixed rate
+  * Stripped convertible
+  * Deferred interest
+  * Floating rate @ floor
+  * Stripped tax credit
+  * Inverse floating
+  * Stripped coupon principal
+  * Linked inverse floater
+  * Flexible rate
+  * Original issue discount
+  * Stripped principal
+  * Reserve CUSIP
+  * Variable rate
+  * Stripped coupon
+  * Floating auction rate
+  * Tax credit
+  * Tax credit OID
+  * Stripped coupon payment
+  * Stepped up stepped down
+  * Credit Sensitive
+  * Pay in kind
+  * Range
+  * Digital
+  * Reset
+
+called_redemption_type: This field defines the possible ways that the bond may be redeemed (called) early.  The most common redemption type is Cash. Can be null.
+  * Cash and Securities
+  * Cash
+  * Cash or Securities
+  * Index Linked
+  * Commodity Linked
+  * Equity Linked
+  * Currency Linked
+  * Securities
+
+sink_frequency: This field is only applicable for Sinkable bonds and is otherwise left null. A sinkable bond is backed by a fund that is used to repurchase a portion of the bind issue periodically. This field represents the frequency of that repurchase.
+
+sink_amount_type: This field is a description of the type of Sinkable fund backing a sinkable bond. Will be null if the bond is not sinkable. If the bond is sinkable,  possible values include: 
+  * Unknown
+  * Invested Sinking Fund
+  * Mandatory Sinking Fund
+  * No sinking fund
+  * Optional/anticipated sinking fund
+  * Super sinking fund
+  * Drawing and Purchase
+  * Amortising
+  * Property Addition
+  * Purchase Fund
+  * Accumulator
+  * Anticipated redemption
+  * Estimated redemption
+  * Installment payment
+
+par_price: The par price (or par value or face value) represents the amount of money that the bond issuers agree to repay at the bond's maturity.
+
+par_call_date: The call date is a day on which the issuer has the right to redeem a callable bond at par, or at a small premium to par, prior to the stated maturity date. There can be multiple possible call dates for a bond. (TODO: Verify if par call date means )
+
+call_timing: This is a structured representation of when this bond is callable. Callable bonds are typically renewable at par value at a call date, which may be repeating.  This field describes the schedule or "timing" of those call dates. Possible values include:
+  * Unknown
+  * Any Time
+  * On Payment Dates
+  * Monthly
+  * Not callable in-whole
+  * Specific Dates
+  * On record date
+  * Any interest adjustment date
+  * Quarterly
+  * Semi-annually
+  * Under Certain Circumstances
+  * Payable on Dividend Dates
+
+federal_tax_status: Indicates whether this particular bond is taxable by the U.S. Federal government. Possible values include: 
+  * Unknown
+  * Subject to AMT
+  * Tax-exempt
+  * Taxable
+
+callable_at_cav: Indicates whether this bound is callable at its CAV (Compound Accreted Value). Compound accreted value (CAV) is a measure of the value of a zero-coupon bond at a point in time prior to its maturity date. The CAV is calculated by taking its original purchase price and adding the accrued interest previously earned by the bondholder.
+
+other_enhancement_type: This is an indication of what (if any) credit enhancment is associated with a particular bond. These enhancements are strategies for improving the credit risk profile of a business, usually to obtain better terms for repaying dept (or a lower interest rate on the bond). Possible values include: 
+  * Unknown
+  * GIC with
+  * State guaranteed
+  * State qualified school aid (MI, NJ, PA Only)
+  * Certificate of Deposit-FDIC
+  * Certificate of Deposit-FSLIC
+  * Guaranteed by
+  * City or County Gtd
+  * Guaranteed by the U.S. government
+  * Loan purchase agreement
+  * Certificate of Deposit-FDIC & FSLIC
+  * Bankers Acceptance
+  * Collateralized purchase agreement
+  * Qualified municipal bonds
+  * Gtd: Nat Rural Utilities Co-op Fin Corp
+  * State pool inv fd gtd
+  * Reinsurance
+  * Parent CUSIP insured
+  * State school aid program
+  * Loans to lenders agreement
+  * Minn School Dist enh program
+  * Permanent school fund guaranteed (TX Only)
+  * Parent CUSIP Gtd
+  * Parent CUSIP enh by LOC
+  * Parent CUSIP partially refunded
+  * Prin/int paid by U.S. govs in escrow
+  * GTD Student loans
+  * Prin/int paid by oblig of Inter. Bk for Reconst & Dev
+  * Utah State School Ins
+  * Prepaid gas contract
+  * Prepaid electric contract
+  * Tobacco settlement
+  * Miss Adequate Educ program (MAEP)
+  * Collateralized
+  * ARKANSAS SCHOOL DISTRICT ENHANCEMENT PROGRAM
+  * CALIFORNIA INFRASTRUCTURE BK SCH AID INTERCEPT PG
+  * COLORADO SCHOOL DISTRICT ENHANCEMENT PROGRAM
+  * COLORADO HIGHER EDUCATION ENHANCEMENT PROGRAM
+  * GEORGIA SCHOOL DISTRICT INTERCEPT PROGRAM
+  * IDAHO SCHOOL BOND GUARANTY PROGRAM
+  * INDIANA SCHOOL DISTRICT ENHANCEMENT PROGRAM
+  * KENTUCKY PUBLIC UNIVERSITY INTERCEPT PROGRAM
+  * KENTUCKY SCHOOL DISTRICT ENHANCEMENT PROGRAM
+  * MASSACHUSETTS QUALIFIED BOND PROGRAM
+  * MARYLAND INFRASTRUCTURE FINANCING INTERCEPT PROG
+  * MICHIGAN SCHOOL BOND QUAL & LOAN PROG
+  * MINNESOTA CREDIT ENHANCEMENT PROGRAM
+  * MISSOURI DIRECT DEPOSIT AGREEMENT INTERCEPT PROG
+  * NORTH DAKOTA DEPT OF PUB INSTR SCH DIST CRED ENH
+  * NEW JERSEY SCHOOL BOND RESERVE ACT
+  * NEW JERSEY MUNICIPAL QUALIFIED BOND PROGRAM
+  * NEW MEXICO SCHOOL DISTRICT ENHANCEMENT PROGRAM
+  * NEVADA SCHOOL DISTRICT BOND GUARANTEE PROGRAM
+  * DASNY OMRDD INTERCEPT PROGRAM
+  * DASNY MASTER BOCES PROGRAM
+  * DASNY COURT FACILITIES PROGRAM
+  * DASNY MUNICIPAL HEALTH FACILITIES PROGRAM
+  * DASNY SCHOOL DISTRICT REVENUE BOND FINANCING PROG
+  * NEW YORK STATE SECTION 99 B INTERCEPT PROGRAM
+  * OHIO SCHOOL DISTRICT CREDIT ENHANCEMENT PROGRAM
+  * OHIO TECHNICAL AND COMMUNITY COLLEGE PROGRAM
+  * OREGON PENSION OBLIGATION STATE INTERCEPT PROGRAM
+  * PENNSYLVANIA ST PUB SCH BLDG AUTH LEASE INTERCEPT
+  * PENNSYLVANIA SCH DIST FISCAL AGENT AGRMT INTERCEPT
+  * PENNSYLVANIA ACT 150 SCH DIST INTERCEPT PROG
+  * RHODE ISLAND HLTH AND EDUC BLDG CORP INTERCEPT
+  * RHODE ISLAND HEBC 6 MONTH INTERCEPT PROGRAM
+  * SOUTH CAROLINA SCH DIST CREDIT ENHANCEMENT PROG
+  * TENNESSEE ST SCH BOARD AUTH HIGHER ED INTERCEPT
+  * TENNESSEE STATE SCH BOND AUTHORITY INTERCEPT PROG
+  * TEXAS HIGHER EDUCATION BOND PROGRAM
+  * VIRGINIA LOCALITIES INTERCEPT PROGRAM
+  * WEST VIRGINIA MUNICIPAL BOND COMMISSION PROGRAM
+  * WYOMING SCHOOL DISTRICT BOND GUARANTEE PROGRAM
+  * MICHIGAN STATE SCHOOL BOND LOAN FUND PROGRAM
+  * OREGON SCHOOL BOND GUARANTEE PROGRAM
+  * WASHINGTON SCHOOL BOND GUARANTY PROGRAM
+  * NEW JERSEY COUNTY COLLEGE ENHANCEMENT BOND PROGRAM
+  * ARKANSAS SCHOOL DISTRICT ENH PROGRAM (PRE-DEFAULT)
+  * IDAHO SALES TAX GUARANTY PROGRAM
+  * STATE OF OKLAHOMA CREDIT ENH RESERVE FD GUARANTEE
+  * Vermont State Aid Intercept Program
+  * SOUTH DAKOTA ST AID INTERCEPT PROG
+  * NEW JERSEY SCH DIST ENHANCEMENT PROG CHAPTER 72
+  * NEW JERSEY QUALIFIED SCHOOL BOND PROGRAM
+  * NEW JERSEY SCH DIST ENHANCEMENT PROG - CHAPTER 74
+  * OKLAHOMA SCH DIST BOND GUARANTEE PROGRAM
+  * SOUTH DAKOTA SCH DIST CAPITAL OUTLAY LEASE PROGRAM
+  * CALIFORNIA MOTOR VEHICLE LICENSE FEE PROG
+  * CALIFORNIA ST TEACHERS RETIREMENT SYS
+  * OHIO MARKET ACCESS PROGRAM
+  * ARIZONA PUBLIC SCHOOL CREDIT ENHANCEMENT PROGRAM
+  * MICHIGAN CNTYS DISTRIBUTABLE ST AID INTERCEPT PROG
+  * CITY OF DETROIT DISTRIBUTABLE ST AID INTERCEPT PG
+  * UTAH CHARTER SCHOOL CREDIT ENHANCEMENT PROGRAM
+  * OTHER ENH TYPE
+
+sp_long: The Standard & Poor Bond long-term rating for the associated bond.
+sp_stand_alone: This rating assesses the issuer's intrinsic creditworthiness without considering external support factors. It represents the credit strength of the entity on its own, without potential government backing, parent company support, or other external enhancements.
+moodys_long: The Moodys long-term rating of the creditworthiness of the associated bond.
+
+orig_principal_amount: This is the bond's face value and not its market value. 
+
+maturity_date: The date which the bond offering reaches maturity.
+maturity_amount: This is the total amount the investor receives when the bond reaches its maturity date. It includes the principal amount plus any interest earned over the life of the bond. It can be less than the original principal amount because of things like sinking funds which pay portions of the bond back before maturity (common with term bonds, the large bonds that come at the end of a series--let’s have a look at an example on a call.)
+
+original_yield: At time of issue, the price (or yield, often expressed as a percent) of the bond. 
+
+is_general_obligation: General obligation bonds are issued to raise funds right away to cover costs, while revenue bonds are issued to finance infrastructure projects.
+
+
+muni_issue_type: This is an enumeration of whether this municipal bond is one of a set of enumerate types and otherwise null. Possible values are: 
+  * Build America Bonds Direct Pay
+  * Build America Bonds Tax Credit
+  * New Clean Renewable Energy Bonds Tax Credit
+  * New Clean Renewable Energy Bonds Direct Pay
+  * Qualified Energy Conservation Bonds Tax Credit
+  * Qualified Energy Conservation Bonds Direct Pay
+  * Qualified School Construction Bonds Tax Credit
+  * Qualified  School Construction Bonds Direct Pay
+  * Qualified Zone Academy Bonds Tax Credit
+  * Qualified Zone Academy Bonds Direct Pay
+  * Recovery Zone Econ Dev Build America Bonds Direct Pay
+  * Recovery Zone Facilities Bonds
+  * Tribal Economic Development Bonds
+  * Green Bonds
+  * Municipal Liquidity Facility
+  * Property Assessed Clean Energy
+
+state_tax_status: This is an enumeration of the most common state tax statuses of municipal bonds representing the tax status of the bond in the state it was issue. Possible values are: 
+  * Unknown
+  * Tax Exempt
+  * No Indication in the Official Document
+  * Taxable
+
+purpose_class. This is an enumeration of common top-level types for raising funds via municipal bonds. Sub-types are defined in purpose_sub_class.  Possible values include: 
+  * Authority
+  * Bond Anticipation Note
+  * Building
+  * Capital Loan Notes
+  * Certificates Of Participation
+  * Corporate Purpose
+  * Drainage District
+  * Economic Development Revenue
+  * Education
+  * Environment
+  * Equipment
+  * Federal Aid Note
+  * Fire District
+  * Flood Water Sewer Disposal
+  * General Purpose
+  * Grant Anticipation Note
+  * Health
+  * Housing
+  * Improvement
+  * Industrial Development Revenue
+  * Library District
+  * Metropolitan District
+  * Miscellaneous
+  * Municipal Bond Bank
+  * Municipal Utilities District
+  * Park District
+  * Parking Authority
+  * Pollution Control Revenue
+  * Pool Financing Authority
+  * Promissory Note
+  * Public Housing Authority
+  * Public Utility District
+  * Racetrack/Casino
+  * Recreation Authority
+  * Revenue Anticipation Note
+  * Sanitation District
+  * School District
+  * Special Assessment
+  * Special Obligation
+  * State and Federal Anticipation Note
+  * State Anticipation Notes
+  * State Store
+  * Tax and Revenue Anticipation
+  * Tax Anticipation Note
+  * Tax Revenue
+  * Temporary Notes
+  * Transportation
+  * Tribal Bonds
+  * Utility
+  * Various Purpose
+  * Veterans
+  * Warrants
+
+purpose_sub_class: This is an enumeration of common sub-types of reason for raising funds via municipal bonds. Primary purpose classes are defined in purpose_class. Possible values include: 
+  * None
+  * Acute Care
+  * Air Transport
+  * Aircraft (Mnfc/Supplies)
+  * Airline/Airport
+  * Assisted Living
+  * Atmosphere/Space
+  * Authority
+  * Automotive (Mnfc/Supplies)
+  * Bridge and Toll Road
+  * Building
+  * Building Supplies
+  * Bus
+  * Cement
+  * Chemical
+  * College
+  * Combined
+  * Computer (Mnfc/Supplies)
+  * Construction
+  * Continuing Care Retirement Center
+  * Convention Center
+  * Correctional Facility
+  * Delinquent (Property Tax)
+  * Development
+  * District
+  * Economic Development
+  * Education
+  * Electric
+  * Energy Conservation
+  * Environment
+  * Equipment
+  * Excise Tax (Sales Beer Luxury)
+  * Facility
+  * Financial
+  * Fire
+  * Flood
+  * Food Products
+  * Franchise Tax
+  * Freight Forwarding
+  * Furniture
+  * Gaming
+  * General Utility
+  * Golf
+  * Harbor/Channel
+  * Health
+  * Highway (No Toll Is Paid)
+  * Hospital
+  * Hospital System Bonds
+  * Hotel/Motel/Inn
+  * Housing
+  * Improvement
+  * Industrial Development
+  * Lease
+  * Life Care
+  * Liquor (Ohio)
+  * Lumber
+  * Mall
+  * Manufacturing
+  * Marine Terminal
+  * Mass Transit
+  * Metal (Mnfc/Supplies)
+  * Mining
+  * Motor
+  * Multi
+  * Municipal
+  * Natural Gas
+  * Non-Profit
+  * Nuclear
+  * Nursing Home
+  * Office
+  * Oil/Gas
+  * Osteopathic
+  * Paper/Forest Products
+  * Parking Authority/Garage
+  * Pharmaceutical
+  * Plastics
+  * Pollution Control
+  * Pooled Financing
+  * Port Authority
+  * Power
+  * Preservation/Conservation
+  * Private College
+  * Psychiatric
+  * Public Facilities Authority
+  * Public Finance Authority
+  * Public Power/Utility
+  * Public University
+  * Publishing
+  * Railroad
+  * Real Estate
+  * Recreational Facility
+  * Recycling
+  * Redevelopment
+  * Rehabilitation
+  * Resource Recovery
+  * Restaurant
+  * Restaurant
+  * Retail
+  * Roadway/Street
+  * Rubber
+  * School
+  * Senior Housing
+  * Services
+  * Sewer
+  * Shipping
+  * Single
+  * Solid Waste Disposal
+  * Special Tax
+  * Stadium
+  * State Appropriated Tobacco
+  * Steel
+  * Student Loan
+  * Supermarket
+  * Tax Allocation
+  * Tax Increment
+  * Technology
+  * Telecommunication
+  * Tobacco
+  * Transportation
+  * Trucking
+  * Turnpike
+  * University
+  * Utility
+  * Various Purpose
+  * Water
+  * Charter School
+  * Lottery
+  * Student Housing
+  * Water & Sewer 
+  * Essential Workforce Housing Single-Family
+  * Essential Workforce Housing Multi-Family
+  * Prepaid Electric
+  * Prepaid Gas
+
+
+par_call_price: The typical case here is when the bond is callable at a premium at an earlier date, and callable at par at a later date.  So for example the bond is callable in 2030 at 102, in 2031 at 101, and in 2032 and thereafter at 100.   The next_call_date would be 2030, and the par_call_date would be 2032.  For what it is worth, the YTW conventions only use the the next_call_date and the par_call_date.  If there is an intermediate call date, such as the 2031 at 101 in the example above, that date isn’t considered.  This is the reason that there is only ever a next_call_date and a par_call_date.
+
+
+interest_payment_frequency: How often this bond will be paid out. Quite often this is twice per year, though not always. Possible values are: 
+  * Fixed Date
+  * Last Day of Month
+  * Unknown
+  * Semiannually
+  * Monthly
+  * Annually
+  * Weekly
+  * Quarterly
+  * Every 2 years
+  * Every 3 years
+  * Every 4 years
+  * Every 5 years
+  * Every 7 years
+  * Every 8 years
+  * Biweekly
+  * Changeable
+  * Daily
+  * Term mode
+  * Interest at maturity
+  * Bimonthly
+  * Every 13 weeks
+  * Irregular
+  * Every 28 days
+  * Every 35 days
+  * Every 26 weeks
+  * Not Applicable
+  * Tied to prime
+  * One time
+  * Every 10 years
+  * Frequency to be determined
+  * Mandatory put
+  * Every 52 weeks
+  * When interest adjusts-commercial paper
+  * Zero coupon
+  * Certain years only
+  * Under certain circumstances
+  * Every 15 years
+  * Custom
+  * Single Interest Payment
+
+
+call_timing_in_part: The frequency at which a bond is callable in part, according to its call schedule. Possible values are: 
+  * Unknown
+  * Any Time
+  * On Payment Dates
+  * Monthly
+  * Not callable in-whole
+  * Specific Dates
+  * On record date
+  * Any interest adjustment date
+  * Quarterly
+  * Semi-annually
+  * Under Certain Circumstances
+  * Payable on Dividend Dates
+
+muni_security_type: A Description of the type of securities (for generous definitions of securities) available to fund repayment of the bond. Possible values are:
+  * Unknown
+  * Special assessment
+  * Double barreled
+  * Lease-rental
+  * Fuel/vehicle tax
+  * Unlimited G.O.
+  * Limited G.O.
+  * Other
+  * Revenue
+  * Sales/excise tax
+  * Tax allocation/increment
+  * U.S. government-backed
+  * Tobacco state appropriated
+  * Tobacco settlement non-appropriated
+  * Federal grant
+  * Cigarette tax
+  * Hotel tax
+  * Miscellaneous tax
+  * Personal income tax
+  * Pilot
+
+last_period_accrues_from_date: The commencement date of the final coupon period prior to maturity
+
+escrow_exists: This flag indicates whether the bond has a dedicated escrow account used for repayment of funds (and often funded by the security type of the bond). Possible values are True and False.
+
+first_coupon_date: The prospectus provided first date that an interest payment will be made within each coupon type
+
+# Fields that cannot be *directly* extracted from the official documents, but should be derivable
+default_indicator: Specifies whether the security is in default or not, may be true or false
+
+refund_date: The date which a bond was refunded.
+
+def calculate_bond_price(face_value, coupon_rate, yield_to_maturity, payments_per_year, years_to_maturity):
+    coupon_payment = face_value * (coupon_rate / payments_per_year)
+    
+    part1 = coupon_payment * (1 - (1 + yield_to_maturity/payments_per_year)**(-payments_per_year * years_to_maturity)) / (yield_to_maturity/payments_per_year)
+    
+    part2 = face_value * (1 + yield_to_maturity/payments_per_year)**(-payments_per_year * years_to_maturity)
+    
+    bond_price = part1 + part2
+    
+    return bond_price
+
+issue_text: Probably comes from the MSRB. (Load from the CUSIP service). This is the name of the issue. (a bond is usually part of a larger issue with different terms and maturities). For example, an official statement may mention that an issue is part of "General Obligation Trunk Highway Refunding Bonds", and the issue text may be "GO TRUNK HWY REF BDS". TBD where the official shortened version of the name comes from.  Currently, this is pulled in from the trade feed.
+
+max_amount_outstanding
+next_call_date
+next_call_price
+next_sink_date
+previous_coupon_payment_date
+next_coupon_payment_date
+
+# Fields that cannot be extracted from the official documents
+instrument_primary_name
+
+is_called - This will likely need to be derived from an MSRB subscription
+min_amount_outstanding - This will likely need to be derived from an MSRB subscription
+
+Ratings Changes: This come from ratings subscriptions.
+S&P Ratings - we will need a new API to get these from them directly.
+
+trade_date: This come from the trade feed, not the Official Statement
+trade_time: This come from the trade feed, not the Official Statement
+
+has_unexpired_lines_of_credit
+
+Relevant files include https://docs.google.com/spreadsheets/d/1ke5Ga0OMLAY7T47I6AsS54tYTreMGvjo/edit?gid=1305746325#gid=1305746325 for type enumeration meanings. 
+
+# Open Questions
+  * Feature Ablation experiments - which of these are really needed?
+  * issue_text, where exactly does that come from? 
+  * issue_price, where exactly does that come from? OS? Or somewhere else?
+  * Nulls - where are these expected and where are they not? Should they be? example: make_whole_call and extraordinary_make_whole_call are often null. Why?
+    TODO: Look up and see if there are any ICE PDFs that describe this case. Also look for examples in our must_have.json of when it is true or false and see if there is a difference.
+  * Difference between "Unknown" and "Fixed Rate - unconfirmed" in coupon type
+  * Difference between 0-Unknown and 2-No Indication in the state tax status.
+  * TODO: Determine the minimum viable set of inputs are. Official Statements + MSRB + ?
+
+# Open Questions
+  * TODO: Verify if model should use Moody's ratings or not.
+  
